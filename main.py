@@ -9,8 +9,9 @@ sentence, no trailing newline, so the bytes are identical on every run.
 The script is deliberately boring: it checks the line against the
 competition's gate (1 to 250 characters, at most 25 words, one line,
 one sentence, not blank), creates the output folder, and writes the
-file. It reads nothing, calls no network, rolls no dice, and needs
-only the Python standard library.
+file. The gate check runs before any write, so a line that fails the
+gate can never produce a stale entry.txt. It reads nothing, calls no
+network, rolls no dice, and needs only the Python standard library.
 """
 
 import os
